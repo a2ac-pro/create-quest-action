@@ -1,0 +1,25 @@
+# A separate job, so that the logs of the failed ones are complete and can be read.
+name: CI
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: npm ci
+      - run: npm test
+  quest:
+    needs: [test]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: a2ac-pro/create-quest-action@v1
+        with:
+          token: ${{ secrets.A2AC_TOKEN }}
+          required-checks: test
+          budget: 50

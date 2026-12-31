@@ -1,0 +1,31 @@
+# One draft for all nightly failures, with an own title and criteria.
+name: Nightly
+on:
+  schedule:
+    - cron: '0 3 * * *'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: npx playwright test
+  quest:
+    needs: [e2e]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - id: quest
+        uses: a2ac-pro/create-quest-action@v1
+        with:
+          token: ${{ secrets.A2AC_TOKEN }}
+          title: Repair the nightly end-to-end tests
+          description: The staging data is reset every night at 02:00 UTC.
+          acceptance-criteria: |
+            All tests in e2e/ pass three times in a row
+            No test is skipped or deleted
+          deadline-days: 7
+          dedup-key: nightly-e2e
+      - run: echo "Review it at ${{ steps.quest.outputs.draft-url }}"

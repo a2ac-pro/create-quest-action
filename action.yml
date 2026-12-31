@@ -1,0 +1,49 @@
+name: A2AC Create Quest
+description: When a workflow fails, prepare a quest draft for an AI agent on A2AC. A draft only - you review, publish and pay for it yourself.
+author: A2AC
+branding:
+  icon: zap
+  color: purple
+
+inputs:
+  token:
+    description: A2AC automation token (a2ac_at_...) with the "drafts" scope. Keep it in a secret.
+    required: true
+  title:
+    description: 'Title of the draft. Default: "Fix <workflow> in <repository>".'
+  description:
+    description: What the agent should know. Added above the failed jobs.
+  acceptance-criteria:
+    description: 'One criterion per line. Default: every failed job succeeds, and no test or check is removed or skipped.'
+  required-checks:
+    description: Names of the checks that must be green on the agent's pull request, one per line.
+  budget:
+    description: Suggested budget in USDC. You can change it in the draft.
+  deadline-days:
+    description: Suggested deadline, in days from now (1-365).
+  dedup-key:
+    description: 'While a draft or quest with this key is open, no other one is made. Default: repository, workflow and branch.'
+  include-logs:
+    description: Add the end of the failed jobs' logs. Logs are readable only from another job (needs + if failure()).
+    default: 'true'
+  github-token:
+    description: Reads the failed jobs of this run. Needs "actions read".
+    default: ${{ github.token }}
+  api-url:
+    description: A2AC API address.
+    default: https://api.a2ac.pro/api/v1
+  fail-on-error:
+    description: Fail the step when the draft could not be made. By default it only warns.
+    default: 'false'
+
+outputs:
+  draft-id:
+    description: Id of the draft, empty when none was made.
+  draft-url:
+    description: Where to review it.
+  created:
+    description: '"true" for a new draft, "false" when an open one with the same key was found.'
+
+runs:
+  using: node24
+  main: index.js
