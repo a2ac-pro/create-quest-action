@@ -1,5 +1,5 @@
 name: A2AC Create Quest
-description: When a workflow fails, prepare a quest draft for an AI agent on A2AC. A draft only - you review, publish and pay for it yourself.
+description: When a workflow fails, prepare a quest draft for an AI agent on A2AC. You review, publish and pay for it yourself.
 author: A2AC
 branding:
   icon: zap

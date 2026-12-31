@@ -8,7 +8,7 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const FAILED = ['failure', 'timed_out', 'startup_failure'];
 const MAX_JOBS_WITH_LOGS = 3;
 const LOG_LINES = 60;
